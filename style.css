@@ -1,0 +1,681 @@
+body{
+    background-color: #ffacac;
+    color: hsl(255, 100%, 87%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+
+
+
+header {
+    text-align: center; /* Centra el subtítulo <p> */
+    padding: 20px;
+}
+
+h1 {
+    display: flex;
+    align-items: center;     /* Alinea la imagen y el texto verticalmente */
+    justify-content: center;  /* Centra todo el bloque en la pantalla */
+    gap: 15px;               /* Separa la imagen del texto */
+}
+
+.logo {
+    max-width: 1050px;         /* Controla el tamaño de tu imagen */
+    height: auto;
+}
+
+header h1{
+    margin: 0;
+    font-size: 2.8rem;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+}
+
+burbuja
+.burbuja-interactiva {
+    display: inline-block;        
+    background-color: #c0c3ff;   
+    color: #52263a;              
+    padding: 14px 26px;          
+    border-radius: 40px;         
+    border: 5px solid #b37798;   
+    font-style: merriweather;          
+    cursor: pointer;             
+    
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+    
+    
+    box-shadow: 0 6px 8px rgba(4, 3, 3, 0.05); 
+    margin: 15px 0;
+}
+
+
+.burbuja-interactiva:hover {
+    background-color: #ff91d1;   /* El fondo cambia al azul del borde */
+    color: #e0ebff;              /* El texto cambia a blanco para que resalte */
+    transform: translateY(-2px); /* Se eleva un milímetro dando efecto flotante */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* 2. Efecto al hacer clic o seleccionarla activamente (Active) */
+.burbuja-interactiva:active {
+    background-color: #f6f3ff;   /* Un azul más oscuro al presionarla */
+    transform: translateY(1px);  /* Da la sensación física de que se hunde al presionarse */
+}
+/* Contenedor del menú */
+.menu-paginas {
+    border-top: 2px solid #309097;       /* Línea sutil superior */
+    border-bottom: 2px solid #309097; /* Línea doble o más gruesa inferior para estilo editorial */
+    margin-bottom: 30px;              /* Despega el menú del contenido inferior */
+    padding: 10px 0;
+}
+
+/* Quitamos los puntos de la lista y la alineamos horizontalmente */
+.menu-paginas ul {
+    list-style: none;                 /* Quita las viñetas por defecto */
+    padding: 0;
+    margin: 0;
+    display: flex;                    /* Alinea los elementos en fila */
+    justify-content: center;          /* Centra el menú en la pantalla */
+    gap: 30px;                        /* Espacio de separación entre cada opción */
+}
+
+/* Estilo para los enlaces de texto */
+.menu-paginas a {
+    font-family: 'Lora',italic;       /* Usamos la fuente literaria que agregamos antes */
+    text-decoration: none;            /* Quita el subrayado azul clásico de los enlaces */
+    color: #444;                      /* Color gris oscuro elegante */
+    font-size: 1.1rem;
+    font-weight: 500;
+    text-transform: uppercase;        /* Texto en mayúsculas como en los periódicos/revistas */
+    letter-spacing: 2px;              /* Espaciado entre letras */
+    transition: color 0.3s ease;
+    padding: 5px 10px;
+}
+
+/* Efecto cuando pasas el mouse por encima de una opción */
+.menu-paginas a:hover {
+    color: #b18de8;                   /* Cambia al color rosa/rojizo de tu paleta */
+}
+
+/* Clase opcional para resaltar la página en la que el usuario está actualmente */
+.menu-paginas a.activo {
+    color: #548bad;
+    border-bottom: 2px solid #548bad; /* Pequeña línea debajo de la pestaña activa */
+}
+/* ==========================================================================
+VITRINA HORIZONTAL DE LECTURAS (DEBAJO DE LAS PESTAÑAS)
+   ========================================================================== */
+.vitrina-lecturas-contenedor {
+    background-color: #fdfbf7 !important;
+    border-bottom: 1px solid #e2ded5 !important;
+    padding: 15px 20px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+.vitrina-interior {
+    max-width: 950px !important;
+    margin: 0 auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 20px !important;
+}
+
+.vitrina-titulo span {
+    font-family: 'Playfair Display', Georgia, serif !important;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    color: #2c3e50 !important;
+    white-space: nowrap !important;
+}
+
+/* El contenedor donde viven tus portadas reales */
+.vitrina-portadas {
+    display: flex !important;
+    flex: 1 !important;
+    justify-content: flex-end !important;
+    overflow: hidden !important;
+}
+
+/* BLINDAJE DE FILA: Obliga a Goodreads a ponerse en una sola línea de lado a lado */
+.gr_grid_container {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 15px !important;
+    overflow-x: auto !important; /* Agrega scroll horizontal fluido si son muchas portadas */
+    width: 100% !important;
+    padding: 5px 0 !important;
+    justify-content: flex-start !important;
+}
+
+/* Rompe las dimensiones minúsculas que impone Goodreads */
+.gr_grid_book_container {
+    float: none !important;
+    display: block !important;
+    width: auto !important;
+    height: 75px !important; /* Controla la altura fija de la caja */
+    overflow: visible !important;
+    flex-shrink: 0 !important; /* Evita que las portadas se aplasten entre sí */
+}
+
+/* Estilo estético, bordes y sombra de libro real para las portadas */
+.gr_grid_book_container img {
+    height: 75px !important; /* Altura perfecta e idéntica para todas tus portadas */
+    width: auto !important;  /* Mantiene la proporción original de cada libro */
+    border-radius: 4px !important;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+/* Animación sutil de elevación cuando pasas el cursor */
+.gr_grid_book_container img:hover {
+    transform: translateY(-4px) !important;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.22) !important;
+}
+
+/* Responsivo para móviles */
+@media (max-width: 600px) {
+    .vitrina-interior {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 12px !important;
+    }
+}
+/* ==========================================================================
+CONTENIDO PRINCIPAL DEL BLOG
+   ========================================================================== */
+main {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
+
+}
+.resena-libro {
+    display: flex;
+    background-color: #ffd4d4;
+    border-radius: 12px; /* Esquinas más suaves y modernas */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); /* Sombra sutil */
+    overflow: hidden;
+    margin-bottom: 30px;
+    border: 1px solid #e1e8ed;
+}
+
+/* Sección de la Portada */
+.portada-contenedor {
+    flex: 0 0 180px; /* NO permite que la portada se encoja ni se estire de más */
+    width: 180px;    /* Ancho fijo ideal para una portada */
+    height: 300px;   /* Altura proporcional de 2:3 (180x270) */
+    background-color: #ffbcbc00;
+    overflow: center;
+}
+
+.portada-libro {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Ajusta la imagen completa dentro del espacio sin recortarla */
+    object-position: center; /* Centra la portada si sobran espacios blancos */
+    display: block;
+}
+
+/* Sección del Texto de la Reseña */
+.contenido-resena {
+    flex: 1; /* Ocupa todo el espacio restante de forma fluida */
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centra el texto verticalmente respecto a la portada */
+}
+
+.contenido-resena h2 {
+    margin: 0 0 5px 0;
+    font-size: 1.35rem; /* Tamaño intermedio, ni muy grande ni muy chico */
+    line-height: 1.3;
+    color: #2c3e50;
+}
+
+.autor {
+    color: #09858e;
+    font-size: 0.95rem;
+    font-style: 'Playfair Display';
+    margin: 0 0 8px 0;
+}
+
+.calificacion {
+    color: #f1c40f; /* Color amarillo/dorado */
+    font-size: 1.2rem; /* Tamaño de las estrellas */
+    font-family: Arial, sans-serif; /* Forzamos una fuente estándar que tenga estos símbolos */
+    margin-bottom: 12px;
+    letter-spacing: 2px; /* Separa un poco las estrellas entre sí */
+}
+
+.sinopsis {
+    color: #555;
+    font-size: 0.95rem; /* Un tamaño de lectura cómodo */
+    line-height: 1.5;
+    margin: 0 0 15px 0;
+}
+
+/* Contenedor del botón imagen */
+.boton-opinion {
+    display: inline-block;
+    margin-top: 5px;
+    align-self: right; /* Alinea el botón a la izquierda si usas flexbox */
+    transition: transform 0.2s ease, opacity 0.2s ease; /* Suaviza los efectos visuales */
+}
+
+/* Controla el tamaño de tu imagen-botón */
+.boton-opinion img {
+    max-width: 300px; /* Ajusta este número (en píxeles) según el tamaño que quieras que tenga en pantalla */
+    height: auto;     /* Mantiene la proporción para que no se deforme */
+    display: block;
+}
+
+/* Efecto cuando el usuario pasa el cursor sobre la imagen */
+.boton-opinion:hover {
+    transform: scale(1.05); /* Hace que el botón crezca un poquito (efecto hover moderno) */
+    opacity: 0.9;           /* Lo aclara ligeramente para notar que se le puede dar clic */
+}
+
+
+
+#carouselExample{
+    max-width: 60%;
+    margin: 0 auto;
+}
+/* ==========================================================================
+   DISEÑO DECORATIVO PARA EL TÍTULO DEL LIBRO
+   ========================================================================== */
+.contenido-resena h2 {
+    /* 1. Fondo con patrón de puntos (Polka dots) */
+    background-color: #ffd3b3; /* Color crema de fondo */
+    background-size: 10px 10px;
+    background-position: 0 0, 5px 5px;
+
+    /* 2. Bordes y silueta */
+    border: 2px double #44312d; /* Borde punteado/discontinuo muy estético */
+    border-radius: 7px;         /* Esquinas suavemente redondeadas */
+    
+    /* 3. Espaciado interno para que el texto no toque el borde */
+    padding: 15px 15px;
+    margin: 0 0 15px 0;
+    
+    /* CAMBIO DE FUENTE AQUÍ */
+    font-family:'Cormorant Garamond', Georgia, serif;
+    font-size: 1.6rem; /* Puedes subirle un poquito el tamaño */
+    font-style: italic; /* En cursiva se ve espectacular */
+    color: #2c3e50;
+}
+/* ==========================================================================
+   ¡AQUÍ MERITO! AL FINAL FINAL DE TODO TU ARCHIVO CSS:
+   ========================================================================== */
+.burbuja-etiqueta {
+    display: inline-block;
+    background-color: #e8f8f5; /* Color de fondo de la burbuja */
+    color: #1abc9c;            /* Color del texto */
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;       /* Esto es lo que la hace redonda */
+    margin-bottom: 10px;       /* Separa la burbuja de lo que está abajo */
+    width: fit-content;
+}
+/* ==========================================================================
+   SECCIÓN SOBRE MÍ (ESTILO VINTAGE DULCE)
+   ========================================================================== */
+.sobre-mi-seccion {
+    background-color: #fdfbf7; /* Un fondo crema/marfil muy suave */
+    border: 4px double #1abc9c; /* Borde doble elegante que combina con tus títulos */
+    border-radius: 15px; /* Esquinas redondeadas y dulces */
+    padding: 30px;
+    margin-bottom: 40px; /* Separa tu presentación de las reseñas de abajo */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02); /* Una sombra casi invisible muy fina */
+}
+
+.sobre-mi-contenedor {
+    display: flex;
+    align-items: center;
+    gap: 5px; /* Espacio entre tu foto y el texto */
+}
+
+/* 1. El contenedor: Ahora recorta el espacio invisible sobrante */
+.perfil-foto-contenedor {
+    flex: 2;          
+    max-width: 1000px;   
+    width: 100%;
+    overflow: hidden;      /* Esconde las franjas invisibles que agrandan la foto */
+    border-radius: 10px;   /* Mantiene las esquinas suaves */
+}
+
+/* 2. La foto: ¡La estiramos para que el círculo tome protagonismo! */
+.perfil-foto {
+    width: 100%;
+    height: auto;
+    display: block;
+    mix-blend-mode: multiply;
+    
+    /* 🌟 EL TRUCO DE ESCALA: Agranda solo el círculo de flores */
+    transform: scale(1.75);   /* 1.45 significa 45% más grande. Si la quieres más grande, prueba con 1.6 */
+    transform-origin: center; /* Se asegura de que crezca desde el centro exacto */
+}
+
+/* Estilo para los textos */
+.perfil-texto {
+    flex: 2;
+}
+
+.perfil-texto h3 {
+    font-family: 'Playfair Display', Georgia, serif; /* Tu fuente elegante */
+    font-size: 2.2rem;
+    color: #2c3e50;
+    margin: 0 0 5px 0;
+}
+
+.subtitulo-presentacion {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.6rem;
+    color: #1abc9c; /* El color verde menta/turquesa de tus botones */
+    margin: 0 0 20px 0;
+}
+
+.biografia {
+    font-size: 1rem;
+    color: #555;
+    line-height: 1.6; /* Hace el texto más fácil y cómodo de leer */
+    margin-bottom: 12px;
+}
+
+.biografia-cierre {
+    font-family: 'Caveat', cursive; /* Tu tipografía estilo hecha a mano */
+    font-size: 1.4rem;
+    color: #34495e;
+    margin: 0;
+}
+
+/* ==========================================================================
+   HACERLO RESPONSIVE (Para que en celular la foto se ponga arriba del texto)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .sobre-mi-contenedor {
+        flex-direction: column;
+        text-align: center;
+    }
+    .perfil-foto-contenedor {
+        max-width: 220px; /* Un poco más pequeña en pantallas chicas */
+        margin: 0 auto;
+    }
+}/* ==========================================================================
+   SECCIÓN NOVEDADES (CARRUSEL VINTAGE DE NOVEDADES)
+   ========================================================================= */
+.novedades-seccion {
+    margin: 40px auto;
+    max-width: 900px; /* Evita que el carrusel sea gigante y rompa el diseño */
+    text-align: center;
+    padding: 0 15px;
+}
+
+.novedades-titulo {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 2rem;
+    color: #2c3e50;
+    margin-bottom: 5px;
+}
+
+.novedades-subtitulo {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.5rem;
+    color: #7f8c8d;
+    margin-bottom: 25px;
+}
+
+/* Contenedor del carrusel con look de cuadro antiguo */
+.novedades-carrusel {
+    border: 4px double #1abc9c; /* Tu línea doble turquesa característica */
+    border-radius: 15px; /* Esquinas redondeadas y dulces */
+    overflow: hidden; /* Fuerza a las fotos a respetar las esquinas redondeadas */
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Controlar la altura de las imágenes para que mantengan simetría */
+.carrusel-img {
+    height: 500px; /* Altura fija ideal para que luzcan las portadas o fotos */
+    object-fit: cover; /* Recorta la imagen de forma inteligente para que no se estire feo */
+    filter: sepia(0.08) contrast(1.02); /* Un mini filtro cálido para unificar la vibra vintage */
+}
+
+/* Personalizar los letreros negros flotantes de Bootstrap */
+.c-caption-decorado {
+    background: rgba(253, 235, 217, 0.609); /* Fondo crema suave con ligera transparencia */
+    border-radius: 10px;
+    padding: 12px 20px;
+    border: 1px dashed #1abc9c;
+    bottom: 25px; /* Lo sube un poquito para que no tape los controles */
+}
+
+.c-caption-decorado h5 {
+    font-family: 'Montserrat', sans-serif;
+    color: #2c3e50;
+    font-weight: bold;
+    font-size: 1.3rem;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.c-caption-decorado p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: #555;
+    font-size: 1.2rem;
+    margin: 0;
+}
+/* ==========================================================================
+fOOTER CON CAJA MUSICAL VINTAGE
+   ========================================================================== */
+/* ==========================================================================
+ESTRUCTURA DEL CONTENEDOR (Para que nada se mueva de su lugar)
+   ========================================================================== */
+footer {
+    background-color: #fdfbf7; 
+    border-top: 1px solid #e2ded5; 
+    padding: 60px 20px 30px 20px;
+    margin-top: 80px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Esta es la regla mágica que vuelve a alinear tus dos columnas de lado a lado */
+.footer-contenedor {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap; /* Permite que se adapte si la pantalla es muy chica */
+    gap: 50px;
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+.footer-seccion, .caja-musical {
+    flex: 1;
+    min-width: 280px;
+}
+
+.footer-seccion h4 {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: #2c3e50;
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+}
+
+.footer-seccion p {
+    font-size: 0.95rem;
+    color: #666;
+    line-height: 1.5;
+}
+
+/* ==========================================================================
+COLUMNA: SEPARADOR DE LECTURA (EDITORIAL Y LIMPIO)
+   ========================================================================== */
+.separador-lectura {
+    flex: 1;
+    min-width: 290px;
+}
+
+/* El título con tipografía elegante de libro */
+.separador-lectura h4 {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: #2c3e50;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 18px;
+}
+
+/* El texto o poema con estilo de reseña íntima */
+.poema-footer {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* Lista de navegación interna completamente limpia */
+.enlaces-limpios {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.enlaces-limpios li {
+    margin-bottom: 12px;
+    position: relative;
+    padding-left: 18px;
+}
+
+/* Un pequeño guion elegante de imprenta antes de cada sección */
+.enlaces-limpios li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    color: #1abc9c; /* Tu tono turquesa característico */
+    font-weight: bold;
+}
+
+/* Los enlaces de tus secciones sin subrayado feo */
+.enlaces-limpios li a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    color: #666;
+    text-decoration: none;
+    transition: color 0.3s ease, padding-left 0.3s ease;
+    display: inline-block;
+}
+
+/* Efecto visual sutil: cuando pasan el mouse se ilumina y se mueve un milímetro */
+.enlaces-limpios li a:hover {
+    color: #1abc9c;
+    padding-left: 4px;
+}
+
+/* --- ESTILOS DE LA CAJA MUSICAL --- */
+.sub-musica {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    margin-bottom: 15px;
+}
+
+.lista-canciones {
+    background-color: #fcf9f2; /* Fondo de la cajita un poquito más cálido */
+    border: 1px dashed #1abc9c; /* Lindo borde punteado */
+    border-radius: 10px;
+    padding: 15px;
+}
+
+.cancion-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px 0;
+}
+
+/* Pone una línea divisoria gris muy fina solo entre las dos canciones */
+.cancion-item:not(:last-child) {
+    border-bottom: 1px solid #f1eeeb;
+}
+
+/* El botón circular de Play */
+.icono-reproductor {
+    background-color: #1abc9c;
+    width: 32px;  /* La hacemos un poquitito más amplia para los emojis */
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem; /* El tamaño ideal para que el emoji luzca */
+    box-shadow: 0 2px 6px rgba(26, 188, 156, 0.3);
+    flex-shrink: 0; /* Evita que el círculo se aplaste en pantallas chicas */
+}
+
+.datos-cancion {
+    display: flex;
+    flex-direction: column;
+}
+
+.titulo-cancion {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #34495e;
+}
+
+.artista-cancion {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: #7f8c8d;
+}
+.cancion-enlace {
+    text-decoration: none; /* Le quita el subrayado feo */
+    display: block;
+}
+
+.cancion-enlace:hover .lista-canciones {
+    border-color: #16a085; /* Oscurece un poquito el borde de la caja al pasar el mouse */
+}
+
+.cancion-item {
+    transition: background-color 0.2s ease;
+    border-radius: 6px;
+    padding: 10px; /* Le damos un poquito más de espacio para el clic */
+}
+
+/* Efecto visual: cuando pasas el mouse por encima de la canción, se ilumina el fondo */
+.cancion-enlace:hover .cancion-item {
+    background-color: #f5f0e6; /* Un crema un pasito más oscuro */
+    cursor: pointer;
+}
+/* Línea decorativa final y créditos */
+.linea-decorativa {
+    border: 0;
+    height: 1px;
+    background-image: linear-gradient(to right, transparent, #1abc9c, transparent);
+    margin: 35px 0 15px 0;
+}
+
+.footer-creditos p {
+    text-align: center;
+    font-family: 'Cormorant Garamond', cursive;
+    font-size: 1.4rem;
+    color: #7f8c8d;
+    margin: 0;
+}
